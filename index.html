@@ -109,7 +109,7 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100dvh
 const API='https://messenger-api.fndsiufods765467890.workers.dev';
 const TOKEN_KEY='messenger_auth_token_v1';
 let token=localStorage.getItem(TOKEN_KEY)||'';
-let currentUser=null, activeChat=null, searchTimer=null, refreshTimer=null, authRetryTimer=null, authLoading=false;
+let currentUser=null, activeChat=null, searchTimer=null, refreshTimer=null;
 let inboxLoading=false, messagesLoading=false, sendingMessage=false, lastMessagesKey='';
 const $=id=>document.getElementById(id);
 let toastTimer;
@@ -119,23 +119,10 @@ function closeAuth(){$('authOverlay').classList.remove('show')}
 function setMode(mode){authMode=mode;const signup=mode==='signup';$('authTitle').textContent=signup?'ساخت حساب کاربری':'ورود به حساب';$('authSubtitle').textContent=signup?'به پیام‌رسان خوش آمدید':'برای ادامه وارد حساب خود شوید';$('signupTab').classList.toggle('active',signup);$('loginTab').classList.toggle('active',!signup);$('usernameField').style.display=signup?'block':'none';$('emailField').style.display='block';$('username').required=signup;$('email').required=true;$('email').type=signup?'email':'text';$('email').placeholder=signup?'you@example.com':'نام کاربری یا ایمیل';$('email').previousElementSibling.textContent=signup?'ایمیل':'نام کاربری یا ایمیل';$('password').autocomplete=signup?'new-password':'current-password';$('password').minLength=signup?8:1;$('password').placeholder=signup?'حداقل ۸ کاراکتر':'رمز عبور حساب';$('submitText').textContent=signup?'ساخت حساب':'ورود'}
 let authMode='signup';
 async function api(path, options={}){
- const headers={...(options.headers||{})};
- if(options.body!==undefined && !headers['Content-Type'] && !headers['content-type']){
-   headers['Content-Type']='text/plain;charset=UTF-8';
- }
- if(token)headers.Authorization='Bearer '+token;
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),12000);
- let response;
- try{
-   response=await fetch(API+path,{...options,headers,cache:'no-store',signal:controller.signal});
- }catch(e){
-   const err=new Error(e.name==='AbortError'?'پاسخ سرور بیش از ۱۲ ثانیه طول کشید.':'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید.');
-   err.status=0;throw err;
- }finally{clearTimeout(timeout)}
- let data={};
- try{data=await response.json()}catch{}
- if(!response.ok){const err=new Error(data.error||data.message||('خطای سرور ('+response.status+')'));err.status=response.status;throw err;}
+ const headers={'Content-Type':'application/json',...(options.headers||{})};if(token)headers.Authorization='Bearer '+token;
+ let response;try{response=await fetch(API+path,{...options,headers})}catch(e){throw new Error('ارتباط با سرور برقرار نشد. آدرس Worker و تنظیمات CORS را بررسی کنید.')}
+ let data={};try{data=await response.json()}catch{}
+ if(!response.ok)throw new Error(data.error||data.message||('خطای سرور ('+response.status+')'));
  return data;
 }
 async function authSubmit(e){e.preventDefault();const button=$('submitText');button.disabled=true;button.textContent='لطفاً صبر کنید…';
@@ -147,38 +134,7 @@ async function authSubmit(e){e.preventDefault();const button=$('submitText');but
   token=data.token;localStorage.setItem(TOKEN_KEY,token);currentUser=data.user||null;closeAuth();$('authForm').reset();await loadMe();showToast(authMode==='signup'?'حساب شما ساخته شد.':'با موفقیت وارد شدید.');
  }catch(err){showToast(err.message)}finally{button.disabled=false;button.textContent=authMode==='signup'?'ساخت حساب':'ورود'}
 }
-function renderConnecting(){
- $('profileAvatar').textContent='…';$('profileName').textContent='در حال اتصال';$('profileStatus').textContent='در حال بررسی ورود شما';
- $('profileAction').title='';$('profileAction').onclick=null;$('searchInput').disabled=true;
- $('topSub').textContent='در حال اتصال به سرور…';
- $('chatList').innerHTML='<div class="empty-list"><div class="empty-icon">◌</div><div><b>در حال دریافت گفتگوها…</b><br><span>اتصال به سرور در حال بررسی است.</span></div></div>';
- $('chatCount').textContent='… گفتگو';
-}
-function startInboxRefresh(){
- clearInterval(refreshTimer);
- refreshTimer=setInterval(()=>{if(!token)return;loadConversations(true);if(activeChat)loadMessages(true)},2500);
-}
-async function loadMe(){
- if(!token){clearTimeout(authRetryTimer);renderLoggedOut();return}
- if(authLoading)return;
- authLoading=true;clearTimeout(authRetryTimer);
- try{
-  const d=await api('/api/me');
-  currentUser=d.user||d;renderLoggedIn();
-  startInboxRefresh();
-  // Do not wait for the inbox request before enabling the next refresh cycle.
-  loadConversations(true);
- }catch(e){
-  if(e.status===401||e.status===403){
-   token='';currentUser=null;localStorage.removeItem(TOKEN_KEY);clearInterval(refreshTimer);clearTimeout(authRetryTimer);
-   renderLoggedOut();showToast('نشست شما منقضی شده است؛ دوباره وارد شوید.');
-  }else{
-   // A temporary network/server error must not sign the user out.
-   renderConnecting();
-   authRetryTimer=setTimeout(()=>loadMe(),5000);
-  }
- }finally{authLoading=false}
-}
+async function loadMe(){if(!token){renderLoggedOut();return}try{const d=await api('/api/me');currentUser=d.user||d;renderLoggedIn();await loadConversations();clearInterval(refreshTimer);refreshTimer=setInterval(()=>{if(!token)return;loadConversations(true);if(activeChat)loadMessages(true)},2500)}catch(e){token='';currentUser=null;localStorage.removeItem(TOKEN_KEY);renderLoggedOut();showToast('نشست شما معتبر نیست؛ دوباره وارد شوید.')}}
 function renderLoggedOut(){$('profileAvatar').textContent='؟';$('profileName').textContent='مهمان';$('profileStatus').textContent='وارد حساب نشده‌اید';$('profileAction').title='ورود';$('profileAction').onclick=()=>openAuth('login');$('searchInput').disabled=true;$('searchInput').value='';$('chatList').innerHTML='<div class="empty-list"><div class="empty-icon">✉</div><div><b>برای شروع وارد شوید</b><br><span>پس از ورود می‌توانید کاربران را پیدا کنید.</span></div></div>';$('chatCount').textContent='۰ گفتگو';$('topSub').textContent='برای شروع، وارد حساب خود شوید';}
 function renderLoggedIn(){const name=currentUser?.username||currentUser?.email||'کاربر';$('profileAvatar').textContent=name[0].toUpperCase();$('profileName').textContent='@'+name;$('profileStatus').textContent='حساب شما فعال است';$('profileAction').title='خروج از حساب';$('profileAction').onclick=logout;$('searchInput').disabled=false;$('topSub').textContent='پیام‌ها و گفتگوهای شما';}
 function logout(){token='';currentUser=null;activeChat=null;lastMessagesKey='';localStorage.removeItem(TOKEN_KEY);clearInterval(refreshTimer);renderLoggedOut();$('welcome').style.display='flex';$('chatScreen')?.classList.remove('show');showToast('از حساب خارج شدید.')}
@@ -263,7 +219,6 @@ async function sendMessage(e){
  }
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth()});
-if(token)renderConnecting();
 loadMe();
 </script>
 </body>
