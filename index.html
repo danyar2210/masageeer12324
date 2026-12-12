@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b14">
+<title>پیام‌رسان</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#090b14;--panel:rgba(19,22,36,.82);--panel2:rgba(25,29,47,.78);--line:rgba(255,255,255,.075);--muted:#858ba3;--text:#f4f5ff;--violet:#9285ff;--cyan:#5bd7d0;--shadow:0 24px 80px rgba(0,0,0,.38)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Vazirmatn, sans-serif;color:var(--text);background:radial-gradient(ellipse at 12% 8%,rgba(113,88,255,.15),transparent 35%),radial-gradient(ellipse at 88% 90%,rgba(54,199,192,.09),transparent 32%),var(--bg);overflow:hidden}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100dvh;padding:22px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;max-width:1600px;margin:auto}
+.glass{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:24px}
+.sidebar{display:flex;flex-direction:column;min-height:0;padding:22px 18px;gap:22px}.brand{display:flex;align-items:center;gap:12px;padding:2px 3px 15px;border-bottom:1px solid var(--line)}
+.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#a195ff,#6656d9 58%,#4ccbc6);display:grid;place-items:center;box-shadow:0 8px 26px #7667ed44}
+.logo svg{width:23px}.brand-name{font-weight:800;font-size:17px;letter-spacing:-.3px}.brand-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section-head strong{font-size:13px;font-weight:600}.tiny{font-size:11px;color:var(--muted)}
+.search{height:44px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:13px;display:flex;align-items:center;gap:10px;padding:0 13px}.search svg{width:17px;color:#8e94aa;flex:none}.search input{width:100%;background:none;border:0;outline:0;color:var(--text);font-size:12px}.search input::placeholder{color:#747b91}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:11px;color:#c5c8d8;display:flex;align-items:center;justify-content:center;gap:7px}.action svg{width:15px}.action.primary{background:linear-gradient(120deg,#8878f5,#6656d9);border-color:transparent;color:white;box-shadow:0 8px 22px #7667ed30}
+.chat-list{flex:1;min-height:100px;display:flex;flex-direction:column;gap:7px;overflow:auto}.empty-list{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 12px;color:var(--muted);gap:10px}.empty-icon{width:58px;height:58px;border:1px solid rgba(146,133,255,.22);background:rgba(146,133,255,.08);border-radius:19px;display:grid;place-items:center;color:#a89eff}.empty-icon svg{width:25px}.empty-list b{font-size:12px;color:#d4d6e5;font-weight:600}.empty-list span{font-size:11px;line-height:1.9;max-width:220px}
+.profile{border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;gap:11px}.avatar{width:39px;height:39px;border-radius:14px;background:linear-gradient(135deg,#6258a9,#2d8e91);display:grid;place-items:center;color:white;font-size:15px;font-weight:700;flex:none}.profile-info{min-width:0;flex:1}.profile-info b{display:block;font-size:12px;font-weight:600}.profile-info span{font-size:10px;color:var(--muted)}.icon-btn{width:36px;height:36px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:11px;display:grid;place-items:center;color:#aeb3c7}.icon-btn svg{width:17px}
+.main{min-width:0;display:flex;flex-direction:column;overflow:hidden;position:relative}.topbar{height:76px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.top-title{font-size:14px;font-weight:700}.top-sub{font-size:11px;color:var(--muted);margin-top:3px}.top-right{display:flex;align-items:center;gap:10px}.status{display:flex;align-items:center;gap:7px;font-size:11px;color:#aeb5c8}.dot{width:7px;height:7px;border-radius:50%;background:#55d5b5;box-shadow:0 0 12px #55d5b588}
+.welcome{flex:1;display:flex;align-items:center;justify-content:center;padding:35px}.welcome-inner{max-width:480px;text-align:center;display:flex;align-items:center;flex-direction:column}.hero-mark{width:94px;height:94px;border-radius:30px;background:linear-gradient(145deg,rgba(146,133,255,.22),rgba(91,215,208,.1));border:1px solid rgba(180,172,255,.2);display:grid;place-items:center;margin-bottom:27px;box-shadow:0 18px 55px rgba(111,95,238,.13),inset 0 1px rgba(255,255,255,.12);position:relative}.hero-mark:after{content:"";position:absolute;inset:-9px;border:1px solid rgba(146,133,255,.09);border-radius:37px}.hero-mark svg{width:42px;color:#b5adff}.welcome h1{font-size:25px;margin:0 0 11px;font-weight:700;letter-spacing:-.6px}.welcome p{font-size:12px;color:var(--muted);line-height:2.1;margin:0;max-width:380px}.welcome-actions{display:flex;gap:10px;margin-top:27px}.big-btn{border:1px solid var(--line);border-radius:13px;padding:11px 18px;font-size:11px;background:rgba(255,255,255,.04);color:#e0e1ed;display:flex;align-items:center;gap:8px}.big-btn svg{width:16px}.big-btn.primary{background:linear-gradient(120deg,#8e80ff,#6859d9);border-color:transparent;color:white;box-shadow:0 10px 26px #7667ed30}
+.bottom-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:10px;color:#666d83}
+.auth-overlay{position:fixed;inset:0;background:rgba(4,5,12,.76);backdrop-filter:blur(13px);z-index:5;display:none;align-items:center;justify-content:center;padding:18px}.auth-overlay.show{display:flex}.auth-card{width:min(420px,100%);padding:30px;border-radius:25px;background:#151827;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 100px #0009;position:relative}.close{position:absolute;left:18px;top:18px}.auth-head{text-align:center;margin-bottom:25px}.auth-logo{width:54px;height:54px;border-radius:18px;margin:0 auto 15px;display:grid;place-items:center;background:linear-gradient(135deg,#9b8cff,#5d51c6);color:white}.auth-logo svg{width:25px}.auth-head h2{font-size:19px;margin:0 0 7px}.auth-head p{font-size:11px;color:var(--muted);margin:0}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#0d101b;border-radius:12px;margin-bottom:20px}.tab{border:0;background:none;color:var(--muted);font-size:11px;padding:10px;border-radius:9px}.tab.active{background:#292744;color:#e8e5ff}.field{margin-bottom:14px}.field label{display:block;font-size:11px;color:#c3c6d6;margin-bottom:7px}.field input{width:100%;height:45px;border:1px solid var(--line);background:#0d101b;border-radius:11px;padding:0 13px;color:white;outline:none;font-size:12px}.field input:focus{border-color:#8e80ff88;box-shadow:0 0 0 3px #8e80ff13}.submit{width:100%;height:46px;border:0;border-radius:12px;background:linear-gradient(110deg,#9183ff,#6657d9);font-size:12px;font-weight:600;margin-top:5px}.auth-note{text-align:center;color:#747b91;font-size:10px;line-height:1.9;margin-top:15px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#24283a;border:1px solid var(--line);border-radius:12px;padding:11px 17px;font-size:11px;color:#eee;opacity:0;transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.app{grid-template-columns:290px minmax(0,1fr);padding:12px;gap:10px}.sidebar{padding:18px 14px}.topbar{padding:0 18px}}
+@media(max-width:650px){body{overflow:auto}.app{height:100dvh;min-height:560px;display:flex;flex-direction:column;padding:9px;gap:9px}.sidebar{order:2;min-height:190px;max-height:34%;padding:13px 14px;gap:11px}.brand{padding-bottom:10px}.brand-sub{display:none}.brand-name{font-size:14px}.logo{width:35px;height:35px;border-radius:12px}.search{height:38px}.side-actions{display:none}.chat-list{min-height:35px}.empty-list{padding:5px;flex-direction:row;justify-content:flex-start;text-align:right}.empty-icon{width:38px;height:38px;border-radius:12px}.empty-icon svg{width:18px}.empty-list span{display:none}.empty-list b{font-size:11px}.profile{display:none}.main{order:1;flex:1;min-height:0}.topbar{height:62px;padding:0 15px}.welcome{padding:22px}.welcome h1{font-size:21px}.hero-mark{width:78px;height:78px;border-radius:25px}.bottom-hint{bottom:12px}.auth-card{padding:25px 20px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar glass">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></div>
+      <div><div class="brand-name">پیام‌رسان</div><div class="brand-sub">ارتباط ساده، همیشه و همه‌جا</div></div>
+    </div>
+    <div>
+      <div class="section-head"><strong>جستجوی کاربران</strong><span class="tiny">پیدا کردن دوستان</span></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" placeholder="نام کاربری را جستجو کنید..." disabled></div>
+    </div>
+    <div class="side-actions">
+      <button class="action primary" onclick="openAuth('signup')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>ساخت حساب</button>
+      <button class="action" onclick="openAuth('login')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>ورود</button>
+    </div>
+    <div class="section-head"><strong>گفت‌وگوها</strong><span class="tiny">۰ گفتگو</span></div>
+    <div class="chat-list">
+      <div class="empty-list">
+        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
+        <div><b>هنوز گفت‌وگویی ندارید</b><br><span>بعد از ورود و پیدا کردن کاربران، گفت‌وگوهای شما اینجا نمایش داده می‌شوند.</span></div>
+      </div>
+    </div>
+    <div class="profile">
+      <div class="avatar">؟</div><div class="profile-info"><b>مهمان</b><span>وارد حساب نشده‌اید</span></div>
+      <button class="icon-btn" title="ورود" onclick="openAuth('login')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></button>
+    </div>
+  </aside>
+  <main class="main glass">
+    <header class="topbar">
+      <div><div class="top-title">فضای گفت‌وگوی شما</div><div class="top-sub">برای شروع، وارد حساب خود شوید</div></div>
+      <div class="top-right"><div class="status"><span class="dot"></span> سرویس آماده</div><button class="icon-btn" title="ساخت حساب" onclick="openAuth('signup')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"/></svg></button></div>
+    </header>
+    <section class="welcome">
+      <div class="welcome-inner">
+        <div class="hero-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></div>
+        <h1>ارتباطت را از همین‌جا شروع کن</h1>
+        <p>یک حساب شخصی بساز، دوستانت را با نام کاربری پیدا کن و در فضایی ساده و امن با آن‌ها گفت‌وگو کن.</p>
+        <div class="welcome-actions"><button class="big-btn primary" onclick="openAuth('signup')">ساخت حساب کاربری <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button><button class="big-btn" onclick="openAuth('login')">ورود به حساب</button></div>
+      </div>
+      <div class="bottom-hint">فضای شخصی شما · بدون گفت‌وگوی نمایشی</div>
+    </section>
+  </main>
+</div>
+<div class="auth-overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()">
+  <div class="auth-card">
+    <button class="icon-btn close" onclick="closeAuth()" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+    <div class="auth-head"><div class="auth-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div><h2 id="authTitle">ساخت حساب کاربری</h2><p id="authSubtitle">به پیام‌رسان خوش آمدید</p></div>
+    <div class="tabs"><button class="tab active" id="signupTab" onclick="setMode('signup')">ثبت‌نام</button><button class="tab" id="loginTab" onclick="setMode('login')">ورود</button></div>
+    <form onsubmit="demoSubmit(event)">
+      <div class="field" id="usernameField"><label for="username">نام کاربری</label><input id="username" autocomplete="username" placeholder="مثلاً ali_123" required></div>
+      <div class="field" id="emailField"><label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر" minlength="8" required></div>
+      <button class="submit" id="submitText" type="submit">ساخت حساب</button>
+    </form>
+    <div class="auth-note">این فقط قالب رابط کاربری است. برای ثبت‌نام واقعی و ورود امن، اتصال سرویس احراز هویت و پایگاه داده در مرحله بعد انجام می‌شود.</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let authMode='signup';
+function openAuth(mode){setMode(mode);document.getElementById('authOverlay').classList.add('show')}
+function closeAuth(){document.getElementById('authOverlay').classList.remove('show')}
+function setMode(mode){authMode=mode;const signup=mode==='signup';document.getElementById('authTitle').textContent=signup?'ساخت حساب کاربری':'ورود به حساب';document.getElementById('authSubtitle').textContent=signup?'به پیام‌رسان خوش آمدید':'برای ادامه وارد حساب خود شوید';document.getElementById('signupTab').classList.toggle('active',signup);document.getElementById('loginTab').classList.toggle('active',!signup);document.getElementById('usernameField').style.display=signup?'block':'none';document.getElementById('emailField').style.display=signup?'block':'none';document.getElementById('username').required=signup;document.getElementById('email').required=signup;document.getElementById('password').autocomplete=signup?'new-password':'current-password';document.getElementById('submitText').textContent=signup?'ساخت حساب':'ورود'}
+function demoSubmit(e){e.preventDefault();showToast('برای فعال شدن ثبت‌نام واقعی، ابتدا باید بک‌اند متصل شود.');}
+let toastTimer;function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth()});
+</script>
+</body>
+</html>
