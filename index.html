@@ -110,6 +110,7 @@ const API='https://messenger-api.fndsiufods765467890.workers.dev';
 const TOKEN_KEY='messenger_auth_token_v1';
 let token=localStorage.getItem(TOKEN_KEY)||'';
 let currentUser=null, activeChat=null, searchTimer=null, refreshTimer=null;
+let inboxLoading=false, messagesLoading=false, sendingMessage=false, lastMessagesKey='';
 const $=id=>document.getElementById(id);
 let toastTimer;
 function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3500)}
@@ -133,10 +134,10 @@ async function authSubmit(e){e.preventDefault();const button=$('submitText');but
   token=data.token;localStorage.setItem(TOKEN_KEY,token);currentUser=data.user||null;closeAuth();$('authForm').reset();await loadMe();showToast(authMode==='signup'?'حساب شما ساخته شد.':'با موفقیت وارد شدید.');
  }catch(err){showToast(err.message)}finally{button.disabled=false;button.textContent=authMode==='signup'?'ساخت حساب':'ورود'}
 }
-async function loadMe(){if(!token){renderLoggedOut();return}try{const d=await api('/api/me');currentUser=d.user||d;renderLoggedIn();await loadConversations();clearInterval(refreshTimer);refreshTimer=setInterval(()=>{if(token)loadConversations(true)},5000)}catch(e){token='';currentUser=null;localStorage.removeItem(TOKEN_KEY);renderLoggedOut();showToast('نشست شما معتبر نیست؛ دوباره وارد شوید.')}}
+async function loadMe(){if(!token){renderLoggedOut();return}try{const d=await api('/api/me');currentUser=d.user||d;renderLoggedIn();await loadConversations();clearInterval(refreshTimer);refreshTimer=setInterval(()=>{if(!token)return;loadConversations(true);loadMessages(true)},7000)}catch(e){token='';currentUser=null;localStorage.removeItem(TOKEN_KEY);renderLoggedOut();showToast('نشست شما معتبر نیست؛ دوباره وارد شوید.')}}
 function renderLoggedOut(){$('profileAvatar').textContent='؟';$('profileName').textContent='مهمان';$('profileStatus').textContent='وارد حساب نشده‌اید';$('profileAction').title='ورود';$('profileAction').onclick=()=>openAuth('login');$('searchInput').disabled=true;$('searchInput').value='';$('chatList').innerHTML='<div class="empty-list"><div class="empty-icon">✉</div><div><b>برای شروع وارد شوید</b><br><span>پس از ورود می‌توانید کاربران را پیدا کنید.</span></div></div>';$('chatCount').textContent='۰ گفتگو';$('topSub').textContent='برای شروع، وارد حساب خود شوید';}
 function renderLoggedIn(){const name=currentUser?.username||currentUser?.email||'کاربر';$('profileAvatar').textContent=name[0].toUpperCase();$('profileName').textContent='@'+name;$('profileStatus').textContent='حساب شما فعال است';$('profileAction').title='خروج از حساب';$('profileAction').onclick=logout;$('searchInput').disabled=false;$('topSub').textContent='پیام‌ها و گفتگوهای شما';}
-function logout(){token='';currentUser=null;activeChat=null;localStorage.removeItem(TOKEN_KEY);clearInterval(refreshTimer);renderLoggedOut();$('welcome').style.display='flex';$('chatScreen')?.classList.remove('show');showToast('از حساب خارج شدید.')}
+function logout(){token='';currentUser=null;activeChat=null;lastMessagesKey='';localStorage.removeItem(TOKEN_KEY);clearInterval(refreshTimer);renderLoggedOut();$('welcome').style.display='flex';$('chatScreen')?.classList.remove('show');showToast('از حساب خارج شدید.')}
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function userId(u){return u.id||u.user_id}
 function renderSearchResults(users){let el=$('searchResults');if(!el){el=document.createElement('div');el.id='searchResults';el.className='search-results';$('sidebarSearchWrap')?.appendChild(el);if(!el.parentElement)$('searchInput').closest('.search').appendChild(el)}
@@ -152,7 +153,8 @@ function addChatToList(u,lastMessage=''){
  item.onclick=()=>openChat(u);$('chatCount').textContent=$('chatList').querySelectorAll('.chat-item').length+' گفتگو';return item;
 }
 async function loadConversations(silent=false){
- if(!token)return;
+ if(!token||inboxLoading)return;
+ inboxLoading=true;
  try{
   const d=await api('/api/conversations');const rows=d.conversations||[];const list=$('chatList');
   if(!rows.length&&!list.querySelector('.chat-item')){list.innerHTML='<div class="empty-list"><div class="empty-icon">✉</div><div><b>هنوز گفت‌وگویی ندارید</b><br><span>شناسه کاربری دوستتان را جست‌وجو کنید و اولین پیام را بفرستید.</span></div></div>';}
@@ -160,13 +162,62 @@ async function loadConversations(silent=false){
   const valid=new Set(rows.map(r=>String(r.user?.id||'')));
   [...list.querySelectorAll('.chat-item')].forEach(el=>{if(!valid.has(el.dataset.chatId)&&String(userId(activeChat||{}))!==el.dataset.chatId)el.remove()});
   $('chatCount').textContent=list.querySelectorAll('.chat-item').length+' گفتگو';
-  if(activeChat){const still=rows.find(r=>String(r.user?.id)===String(userId(activeChat)));if(still&&still.last_message&&silent)await loadMessages(true)}
  }catch(e){if(!silent)showToast(e.message)}
+ finally{inboxLoading=false}
 }
-async function openChat(u){if(!token){openAuth('login');return}activeChat=u;addChatToList(u);$('welcome').style.display='none';let screen=$('chatScreen');if(!screen){screen=document.createElement('section');screen.id='chatScreen';screen.className='chat-screen';screen.innerHTML='<div class="messages" id="messages"><div class="chat-empty">در حال دریافت پیام‌ها…</div></div><form class="composer" id="messageForm"><input id="messageInput" maxlength="4000" placeholder="پیام خود را بنویسید…" autocomplete="off" required><button type="submit" aria-label="ارسال">➤</button></form>';$('welcome').after(screen);$('messageForm').addEventListener('submit',sendMessage)}screen.classList.add('show');$('topTitle').textContent='@'+u.username;$('topSub').textContent='گفت‌وگوی خصوصی';await loadMessages();}
-async function loadMessages(silent=false){if(!activeChat)return;try{const d=await api('/api/messages?with='+encodeURIComponent(userId(activeChat)));const messages=Array.isArray(d)?d:(d.messages||[]);const box=$('messages');const oldAtBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;box.innerHTML='';if(!messages.length)box.innerHTML='<div class="chat-empty">هنوز پیامی ردوبدل نشده است. اولین پیام را بفرستید.</div>';messages.forEach(m=>{const mine=String(m.sender_id)===String(currentUser?.id);const el=document.createElement('div');el.className='message '+(mine?'mine':'theirs');const date=m.created_at?new Date(Number(m.created_at)<1e12?Number(m.created_at)*1000:Number(m.created_at)):null;el.innerHTML=escapeHtml(m.body)+'<time>'+(date&&!isNaN(date)?date.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'')+'</time>';box.appendChild(el)});if(oldAtBottom||!silent)box.scrollTop=box.scrollHeight}catch(e){if(!silent)showToast(e.message)}}
-function sendMessageClick(){sendMessage({preventDefault(){}})}
-async function sendMessage(e){if(e&&typeof e.preventDefault==='function')e.preventDefault();const input=$('messageInput');if(!input)return;const body=input.value.trim();if(!activeChat){showToast('ابتدا یک گفت‌وگو را انتخاب کنید.');return}if(!body){showToast('ابتدا پیام خود را بنویسید.');input.focus();return}const button=$('messageForm')?.querySelector('button');if(button)button.disabled=true;try{await api('/api/messages',{method:'POST',body:JSON.stringify({receiver_id:userId(activeChat),body})});input.value='';await loadMessages();await loadConversations(true)}catch(err){showToast(err.message||'ارسال پیام انجام نشد.')}finally{if(button)button.disabled=false;input.focus()}}
+async function openChat(u){if(!token){openAuth('login');return}activeChat=u;lastMessagesKey='';addChatToList(u);$('welcome').style.display='none';let screen=$('chatScreen');if(!screen){screen=document.createElement('section');screen.id='chatScreen';screen.className='chat-screen';screen.innerHTML='<div class="messages" id="messages"><div class="chat-empty">در حال دریافت پیام‌ها…</div></div><form class="composer" id="messageForm"><input id="messageInput" maxlength="4000" placeholder="پیام خود را بنویسید…" autocomplete="off" required><button type="submit" aria-label="ارسال">➤</button></form>';$('welcome').after(screen);$('messageForm').addEventListener('submit',sendMessage)}screen.classList.add('show');$('topTitle').textContent='@'+u.username;$('topSub').textContent='گفت‌وگوی خصوصی';await loadMessages();}
+function appendMessageBubble(m,pending=false){
+ const box=$('messages');if(!box)return;
+ box.querySelector('.chat-empty')?.remove();
+ const mine=String(m.sender_id)===String(currentUser?.id);
+ const el=document.createElement('div');el.className='message '+(mine?'mine':'theirs')+(pending?' pending':'');
+ const stamp=m.created_at?new Date(Number(m.created_at)<1e12?Number(m.created_at)*1000:Number(m.created_at)):new Date();
+ el.innerHTML=escapeHtml(m.body)+'<time>'+(stamp&&!isNaN(stamp)?stamp.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'')+(pending?' · در حال ارسال':'')+'</time>';
+ if(pending)el.dataset.pending='1';
+ box.appendChild(el);box.scrollTop=box.scrollHeight;return el;
+}
+async function loadMessages(silent=false){
+ if(!activeChat||messagesLoading||sendingMessage)return;
+ const chatId=String(userId(activeChat));messagesLoading=true;
+ try{
+  const d=await api('/api/messages?with='+encodeURIComponent(chatId));
+  if(!activeChat||String(userId(activeChat))!==chatId)return;
+  const messages=Array.isArray(d)?d:(d.messages||[]);
+  const key=JSON.stringify(messages.map(m=>[m.id,m.body,m.created_at,m.sender_id]));
+  if(key===lastMessagesKey)return;
+  lastMessagesKey=key;
+  const box=$('messages');const oldAtBottom=box.scrollHeight-box.scrollTop-box.clientHeight<100;
+  box.innerHTML='';
+  if(!messages.length)box.innerHTML='<div class="chat-empty">هنوز پیامی ردوبدل نشده است. اولین پیام را بفرستید.</div>';
+  messages.forEach(m=>appendMessageBubble(m));
+  if(oldAtBottom||!silent)box.scrollTop=box.scrollHeight;
+ }catch(e){if(!silent)showToast(e.message)}
+ finally{messagesLoading=false}
+}
+async function sendMessage(e){
+ if(e&&typeof e.preventDefault==='function')e.preventDefault();
+ const input=$('messageInput');if(!input||sendingMessage)return;
+ const body=input.value.trim();
+ if(!activeChat){showToast('ابتدا یک گفت‌وگو را انتخاب کنید.');return}
+ if(!body){input.focus();return}
+ const receiverId=userId(activeChat);const chatId=String(receiverId);
+ const button=$('messageForm')?.querySelector('button');
+ sendingMessage=true;if(button)button.disabled=true;
+ const previousValue=input.value;input.value='';
+ const optimistic=appendMessageBubble({sender_id:currentUser?.id,body,created_at:Date.now()},true);
+ try{
+  await api('/api/messages',{method:'POST',body:JSON.stringify({receiver_id:receiverId,body})});
+  optimistic?.classList.remove('pending');
+  const sentTime=optimistic?.querySelector('time');if(sentTime)sentTime.textContent='ارسال شد';
+  lastMessagesKey='';
+  loadConversations(true);
+ }catch(err){
+  optimistic?.remove();input.value=previousValue;showToast(err.message||'ارسال پیام انجام نشد. پیام را دوباره بررسی کنید.');
+ }finally{
+  sendingMessage=false;if(button)button.disabled=false;
+  if(activeChat&&String(userId(activeChat))===chatId)input.focus();
+ }
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth()});
 loadMe();
 </script>
