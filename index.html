@@ -25,6 +25,11 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100dvh
 .auth-overlay{position:fixed;inset:0;background:rgba(4,5,12,.76);backdrop-filter:blur(13px);z-index:5;display:none;align-items:center;justify-content:center;padding:18px}.auth-overlay.show{display:flex}.auth-card{width:min(420px,100%);padding:30px;border-radius:25px;background:#151827;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 100px #0009;position:relative}.close{position:absolute;left:18px;top:18px}.auth-head{text-align:center;margin-bottom:25px}.auth-logo{width:54px;height:54px;border-radius:18px;margin:0 auto 15px;display:grid;place-items:center;background:linear-gradient(135deg,#9b8cff,#5d51c6);color:white}.auth-logo svg{width:25px}.auth-head h2{font-size:19px;margin:0 0 7px}.auth-head p{font-size:11px;color:var(--muted);margin:0}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#0d101b;border-radius:12px;margin-bottom:20px}.tab{border:0;background:none;color:var(--muted);font-size:11px;padding:10px;border-radius:9px}.tab.active{background:#292744;color:#e8e5ff}.field{margin-bottom:14px}.field label{display:block;font-size:11px;color:#c3c6d6;margin-bottom:7px}.field input{width:100%;height:45px;border:1px solid var(--line);background:#0d101b;border-radius:11px;padding:0 13px;color:white;outline:none;font-size:12px}.field input:focus{border-color:#8e80ff88;box-shadow:0 0 0 3px #8e80ff13}.submit{width:100%;height:46px;border:0;border-radius:12px;background:linear-gradient(110deg,#9183ff,#6657d9);font-size:12px;font-weight:600;margin-top:5px}.auth-note{text-align:center;color:#747b91;font-size:10px;line-height:1.9;margin-top:15px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#24283a;border:1px solid var(--line);border-radius:12px;padding:11px 17px;font-size:11px;color:#eee;opacity:0;transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:850px){.app{grid-template-columns:290px minmax(0,1fr);padding:12px;gap:10px}.sidebar{padding:18px 14px}.topbar{padding:0 18px}}
 @media(max-width:650px){body{overflow:auto}.app{height:100dvh;min-height:560px;display:flex;flex-direction:column;padding:9px;gap:9px}.sidebar{order:2;min-height:190px;max-height:34%;padding:13px 14px;gap:11px}.brand{padding-bottom:10px}.brand-sub{display:none}.brand-name{font-size:14px}.logo{width:35px;height:35px;border-radius:12px}.search{height:38px}.side-actions{display:none}.chat-list{min-height:35px}.empty-list{padding:5px;flex-direction:row;justify-content:flex-start;text-align:right}.empty-icon{width:38px;height:38px;border-radius:12px}.empty-icon svg{width:18px}.empty-list span{display:none}.empty-list b{font-size:11px}.profile{display:none}.main{order:1;flex:1;min-height:0}.topbar{height:62px;padding:0 15px}.welcome{padding:22px}.welcome h1{font-size:21px}.hero-mark{width:78px;height:78px;border-radius:25px}.bottom-hint{bottom:12px}.auth-card{padding:25px 20px}}
+
+/* Connected chat interface */
+.search-results{position:absolute;z-index:4;top:145px;right:18px;left:18px;max-height:250px;overflow:auto;background:#171b2b;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);display:none}.search-results.show{display:block}.search-result,.chat-item{display:flex;align-items:center;gap:10px;padding:11px;border:0;background:transparent;color:var(--text);width:100%;text-align:right;cursor:pointer}.search-result:hover,.chat-item:hover,.chat-item.active{background:rgba(146,133,255,.12)}.search-result b,.chat-item b{font-size:12px}.search-result small,.chat-item small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.mini-avatar{width:36px;height:36px;flex:none;border-radius:12px;background:linear-gradient(135deg,#6258a9,#2d8e91);display:grid;place-items:center;font-size:13px;font-weight:700}.chat-screen{flex:1;min-height:0;display:none;flex-direction:column}.chat-screen.show{display:flex}.messages{flex:1;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:12px}.message{max-width:min(75%,520px);padding:11px 14px;border-radius:15px;background:#202438;border:1px solid var(--line);font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.message.mine{align-self:flex-start;background:linear-gradient(135deg,#6258b5,#5147a0);border-color:#8f82ff55;border-bottom-left-radius:5px}.message.theirs{align-self:flex-end;border-bottom-right-radius:5px}.message time{display:block;font-size:9px;color:#c0c2d5;margin-top:4px;opacity:.7}.composer{padding:15px 20px;border-top:1px solid var(--line);display:flex;gap:10px}.composer input{flex:1;min-width:0;height:46px;border:1px solid var(--line);background:#101421;border-radius:13px;padding:0 14px;color:white;outline:none;font-size:12px}.composer button{width:48px;border:0;border-radius:13px;background:linear-gradient(120deg,#8e80ff,#6859d9);font-size:18px}.chat-empty{margin:auto;text-align:center;color:var(--muted);font-size:12px}.main{position:relative}.sidebar{position:relative}.chat-list{position:relative}.empty-list{min-height:100px}.top-right .icon-btn{display:none}
+@media(max-width:650px){.search-results{top:105px;right:12px;left:12px}.messages{padding:14px}.composer{padding:10px}.message{max-width:88%}.sidebar{max-height:42%;min-height:210px}.chat-list{overflow:auto}}
+
 </style>
 </head>
 <body>
@@ -36,30 +41,30 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100dvh
     </div>
     <div>
       <div class="section-head"><strong>جستجوی کاربران</strong><span class="tiny">پیدا کردن دوستان</span></div>
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" placeholder="نام کاربری را جستجو کنید..." disabled></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" placeholder="نام کاربری را جستجو کنید..."></div>
     </div>
     <div class="side-actions">
       <button class="action primary" onclick="openAuth('signup')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>ساخت حساب</button>
       <button class="action" onclick="openAuth('login')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>ورود</button>
     </div>
-    <div class="section-head"><strong>گفت‌وگوها</strong><span class="tiny">۰ گفتگو</span></div>
-    <div class="chat-list">
+    <div class="section-head"><strong>گفت‌وگوها</strong><span class="tiny" id="chatCount">۰ گفتگو</span></div>
+    <div class="chat-list" id="chatList">
       <div class="empty-list">
         <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
         <div><b>هنوز گفت‌وگویی ندارید</b><br><span>بعد از ورود و پیدا کردن کاربران، گفت‌وگوهای شما اینجا نمایش داده می‌شوند.</span></div>
       </div>
     </div>
-    <div class="profile">
-      <div class="avatar">؟</div><div class="profile-info"><b>مهمان</b><span>وارد حساب نشده‌اید</span></div>
-      <button class="icon-btn" title="ورود" onclick="openAuth('login')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></button>
+    <div class="profile" id="profileBox">
+      <div class="avatar" id="profileAvatar">؟</div><div class="profile-info"><b id="profileName">مهمان</b><span id="profileStatus">وارد حساب نشده‌اید</span></div>
+      <button class="icon-btn" id="profileAction" title="ورود" onclick="openAuth('login')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></button>
     </div>
   </aside>
   <main class="main glass">
     <header class="topbar">
-      <div><div class="top-title">فضای گفت‌وگوی شما</div><div class="top-sub">برای شروع، وارد حساب خود شوید</div></div>
+      <div><div class="top-title" id="topTitle">فضای گفت‌وگوی شما</div><div class="top-sub" id="topSub">برای شروع، وارد حساب خود شوید</div></div>
       <div class="top-right"><div class="status"><span class="dot"></span> سرویس آماده</div><button class="icon-btn" title="ساخت حساب" onclick="openAuth('signup')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"/></svg></button></div>
     </header>
-    <section class="welcome">
+    <section class="welcome" id="welcome">
       <div class="welcome-inner">
         <div class="hero-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></div>
         <h1>ارتباطت را از همین‌جا شروع کن</h1>
@@ -75,24 +80,61 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100dvh
     <button class="icon-btn close" onclick="closeAuth()" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
     <div class="auth-head"><div class="auth-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg></div><h2 id="authTitle">ساخت حساب کاربری</h2><p id="authSubtitle">به پیام‌رسان خوش آمدید</p></div>
     <div class="tabs"><button class="tab active" id="signupTab" onclick="setMode('signup')">ثبت‌نام</button><button class="tab" id="loginTab" onclick="setMode('login')">ورود</button></div>
-    <form onsubmit="demoSubmit(event)">
+    <form id="authForm" onsubmit="authSubmit(event)">
       <div class="field" id="usernameField"><label for="username">نام کاربری</label><input id="username" autocomplete="username" placeholder="مثلاً ali_123" required></div>
-      <div class="field" id="emailField"><label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="field" id="emailField"><label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="ایمیل یا نام کاربری" required></div>
       <div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر" minlength="8" required></div>
       <button class="submit" id="submitText" type="submit">ساخت حساب</button>
     </form>
-    <div class="auth-note">این فقط قالب رابط کاربری است. برای ثبت‌نام واقعی و ورود امن، اتصال سرویس احراز هویت و پایگاه داده در مرحله بعد انجام می‌شود.</div>
+    <div class="auth-note">اطلاعات حساب شما از طریق اتصال امن به سرور ارسال می‌شود.</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
+const API='https://messenger-api.fndsiufods765467890.workers.dev';
+const TOKEN_KEY='messenger_auth_token_v1';
+let token=localStorage.getItem(TOKEN_KEY)||'';
+let currentUser=null, activeChat=null, searchTimer=null, refreshTimer=null;
+const $=id=>document.getElementById(id);
+let toastTimer;
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3500)}
+function openAuth(mode){setMode(mode);$('authOverlay').classList.add('show')}
+function closeAuth(){$('authOverlay').classList.remove('show')}
+function setMode(mode){authMode=mode;const signup=mode==='signup';$('authTitle').textContent=signup?'ساخت حساب کاربری':'ورود به حساب';$('authSubtitle').textContent=signup?'به پیام‌رسان خوش آمدید':'برای ادامه وارد حساب خود شوید';$('signupTab').classList.toggle('active',signup);$('loginTab').classList.toggle('active',!signup);$('usernameField').style.display=signup?'block':'none';$('emailField').style.display=signup?'block':'none';$('username').required=signup;$('email').required=signup;$('email').type=signup?'email':'text';$('email').placeholder=signup?'you@example.com':'نام کاربری یا ایمیل';$('email').previousElementSibling.textContent=signup?'ایمیل':'نام کاربری یا ایمیل';$('password').autocomplete=signup?'new-password':'current-password';$('submitText').textContent=signup?'ساخت حساب':'ورود'}
 let authMode='signup';
-function openAuth(mode){setMode(mode);document.getElementById('authOverlay').classList.add('show')}
-function closeAuth(){document.getElementById('authOverlay').classList.remove('show')}
-function setMode(mode){authMode=mode;const signup=mode==='signup';document.getElementById('authTitle').textContent=signup?'ساخت حساب کاربری':'ورود به حساب';document.getElementById('authSubtitle').textContent=signup?'به پیام‌رسان خوش آمدید':'برای ادامه وارد حساب خود شوید';document.getElementById('signupTab').classList.toggle('active',signup);document.getElementById('loginTab').classList.toggle('active',!signup);document.getElementById('usernameField').style.display=signup?'block':'none';document.getElementById('emailField').style.display=signup?'block':'none';document.getElementById('username').required=signup;document.getElementById('email').required=signup;document.getElementById('password').autocomplete=signup?'new-password':'current-password';document.getElementById('submitText').textContent=signup?'ساخت حساب':'ورود'}
-function demoSubmit(e){e.preventDefault();showToast('برای فعال شدن ثبت‌نام واقعی، ابتدا باید بک‌اند متصل شود.');}
-let toastTimer;function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
+async function api(path, options={}){
+ const headers={'Content-Type':'application/json',...(options.headers||{})};if(token)headers.Authorization='Bearer '+token;
+ let response;try{response=await fetch(API+path,{...options,headers})}catch(e){throw new Error('ارتباط با سرور برقرار نشد. آدرس Worker و تنظیمات CORS را بررسی کنید.')}
+ let data={};try{data=await response.json()}catch{}
+ if(!response.ok)throw new Error(data.error||data.message||('خطای سرور ('+response.status+')'));
+ return data;
+}
+async function authSubmit(e){e.preventDefault();const button=$('submitText');button.disabled=true;button.textContent='لطفاً صبر کنید…';
+ try{
+  let data;
+  if(authMode==='signup') data=await api('/api/register',{method:'POST',body:JSON.stringify({username:$('username').value.trim(),email:$('email').value.trim(),password:$('password').value})});
+  else data=await api('/api/login',{method:'POST',body:JSON.stringify({identity:$('email').value.trim(),password:$('password').value})});
+  if(!data.token)throw new Error('سرور توکن ورود را برنگرداند. کد Worker را بررسی کنید.');
+  token=data.token;localStorage.setItem(TOKEN_KEY,token);currentUser=data.user||null;closeAuth();$('authForm').reset();await loadMe();showToast(authMode==='signup'?'حساب شما ساخته شد.':'با موفقیت وارد شدید.');
+ }catch(err){showToast(err.message)}finally{button.disabled=false;button.textContent=authMode==='signup'?'ساخت حساب':'ورود'}
+}
+async function loadMe(){if(!token){renderLoggedOut();return}try{const d=await api('/api/me');currentUser=d.user||d;renderLoggedIn()}catch(e){token='';currentUser=null;localStorage.removeItem(TOKEN_KEY);renderLoggedOut();showToast('نشست شما معتبر نیست؛ دوباره وارد شوید.')}}
+function renderLoggedOut(){$('profileAvatar').textContent='؟';$('profileName').textContent='مهمان';$('profileStatus').textContent='وارد حساب نشده‌اید';$('profileAction').title='ورود';$('profileAction').onclick=()=>openAuth('login');$('searchInput').disabled=true;$('searchInput').value='';$('chatList').innerHTML='<div class="empty-list"><div class="empty-icon">✉</div><div><b>برای شروع وارد شوید</b><br><span>پس از ورود می‌توانید کاربران را پیدا کنید.</span></div></div>';$('chatCount').textContent='۰ گفتگو';$('topSub').textContent='برای شروع، وارد حساب خود شوید';}
+function renderLoggedIn(){const name=currentUser?.username||currentUser?.email||'کاربر';$('profileAvatar').textContent=name[0].toUpperCase();$('profileName').textContent='@'+name;$('profileStatus').textContent='حساب شما فعال است';$('profileAction').title='خروج از حساب';$('profileAction').onclick=logout;$('searchInput').disabled=false;$('topSub').textContent='حساب شما آماده گفت‌وگو است';}
+function logout(){token='';currentUser=null;activeChat=null;localStorage.removeItem(TOKEN_KEY);clearInterval(refreshTimer);renderLoggedOut();$('welcome').style.display='flex';$('chatScreen')?.classList.remove('show');showToast('از حساب خارج شدید.')}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function userId(u){return u.id||u.user_id}
+function renderSearchResults(users){let el=$('searchResults');if(!el){el=document.createElement('div');el.id='searchResults';el.className='search-results';$('sidebarSearchWrap')?.appendChild(el);if(!el.parentElement)$('searchInput').closest('.search').appendChild(el)}
+ el.innerHTML='';if(!users.length){el.innerHTML='<div class="search-result"><small>کاربری پیدا نشد.</small></div>'}else users.forEach(u=>{const b=document.createElement('button');b.className='search-result';b.innerHTML='<span class="mini-avatar">'+escapeHtml((u.username||'?')[0].toUpperCase())+'</span><span><b>@'+escapeHtml(u.username)+'</b><small>شروع گفت‌وگو</small></span>';b.onclick=()=>{el.classList.remove('show');$('searchInput').value='';openChat(u)};el.appendChild(b)});el.classList.add('show')}
+async function searchUsers(q){if(!token||q.length<2){$('searchResults')?.classList.remove('show');return}try{const d=await api('/api/users?q='+encodeURIComponent(q));const users=Array.isArray(d)?d:(d.users||[]);renderSearchResults(users.filter(u=>userId(u)!==currentUser?.id))}catch(e){showToast(e.message)}}
+$('searchInput').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchUsers(e.target.value.trim()),350)});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('searchResults')?.classList.remove('show')});
+function addChatToList(u){const id=userId(u);let item=[...$('chatList').querySelectorAll('.chat-item')].find(x=>x.dataset.chatId===String(id));if(!item){item=document.createElement('button');item.className='chat-item';item.dataset.chatId=id;$('chatList').prepend(item)}item.classList.toggle('active',String(userId(activeChat||{}))===String(id));item.innerHTML='<span class="mini-avatar">'+escapeHtml((u.username||'?')[0].toUpperCase())+'</span><span><b>@'+escapeHtml(u.username||'کاربر')+'</b><small>برای مشاهده پیام‌ها کلیک کنید</small></span>';item.onclick=()=>openChat(u);$('chatCount').textContent=$('chatList').querySelectorAll('.chat-item').length+' گفتگو'}
+async function openChat(u){if(!token){openAuth('login');return}activeChat=u;addChatToList(u);$('welcome').style.display='none';let screen=$('chatScreen');if(!screen){screen=document.createElement('section');screen.id='chatScreen';screen.className='chat-screen';screen.innerHTML='<div class="messages" id="messages"><div class="chat-empty">در حال دریافت پیام‌ها…</div></div><form class="composer" id="messageForm"><input id="messageInput" maxlength="4000" placeholder="پیام خود را بنویسید…" autocomplete="off" required><button type="submit" aria-label="ارسال">➤</button></form>';$('welcome').after(screen);$('messageForm').addEventListener('submit',sendMessage)}screen.classList.add('show');$('topTitle').textContent='@'+u.username;$('topSub').textContent='گفت‌وگوی خصوصی';await loadMessages();clearInterval(refreshTimer);refreshTimer=setInterval(()=>{if(activeChat)loadMessages(true)},5000);}
+async function loadMessages(silent=false){if(!activeChat)return;try{const d=await api('/api/messages?with='+encodeURIComponent(userId(activeChat)));const messages=Array.isArray(d)?d:(d.messages||[]);const box=$('messages');const oldAtBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;box.innerHTML='';if(!messages.length)box.innerHTML='<div class="chat-empty">هنوز پیامی ردوبدل نشده است. اولین پیام را بفرستید.</div>';messages.forEach(m=>{const mine=String(m.sender_id)===String(currentUser?.id);const el=document.createElement('div');el.className='message '+(mine?'mine':'theirs');const date=m.created_at?new Date(Number(m.created_at)<1e12?Number(m.created_at)*1000:Number(m.created_at)):null;el.innerHTML=escapeHtml(m.body)+'<time>'+(date&&!isNaN(date)?date.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'')+'</time>';box.appendChild(el)});if(oldAtBottom||!silent)box.scrollTop=box.scrollHeight}catch(e){if(!silent)showToast(e.message)}}
+async function sendMessage(e){e.preventDefault();const input=$('messageInput'),body=input.value.trim();if(!body||!activeChat)return;const button=$('messageForm').querySelector('button');button.disabled=true;try{await api('/api/messages',{method:'POST',body:JSON.stringify({receiver_id:userId(activeChat),body})});input.value='';await loadMessages()}catch(err){showToast(err.message)}finally{button.disabled=false;input.focus()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth()});
+loadMe();
 </script>
 </body>
 </html>
